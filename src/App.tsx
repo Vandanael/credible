@@ -66,11 +66,15 @@ function App() {
     return (
       <div className="min-h-screen bg-[#F6F5F1] flex flex-col">
         <div className="flex-1 flex items-center justify-center">
-          <div className="w-full max-w-md p-6 text-center space-y-6">
-            <h1 className="font-serif text-12xl tracking-tight">Credible</h1>
-            <p className="text-muted-foreground text-lg">
-              Can you tell real quotes from fake ones?
-            </p>
+          <div className="w-full p-6 text-center space-y-6">
+  <div className="text-center space-y-4">
+  <h1 className="font-serif text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] tracking-tight">
+    Credible
+  </h1>
+  <p className="text-muted-foreground text-lg">
+    Can you tell real quotes from fake ones?
+  </p>
+</div>
             <Button size="lg" onClick={() => setStarted(true)}>
               Start Challenge
             </Button>
