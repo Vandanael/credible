@@ -98,7 +98,7 @@ function buildQuestions(all: RawQuote[], n: number): Question[] {
 }
 
 function App() {
-  const quotes = rawQuotes satisfies RawQuote[]
+  const quotes = rawQuotes as unknown as RawQuote[]
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<"credible" | "fake" | null>(null)
