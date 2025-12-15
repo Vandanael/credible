@@ -67,7 +67,7 @@ function App() {
       <div className="min-h-screen bg-[#F6F5F1] flex flex-col">
         <div className="flex-1 flex items-center justify-center">
           <div className="w-full max-w-md p-6 text-center space-y-6">
-            <h1 className="font-serif text-6xl tracking-tight">Credible?</h1>
+            <h1 className="font-serif text-12xl tracking-tight">Credible</h1>
             <p className="text-muted-foreground text-lg">
               Can you tell real quotes from fake ones?
             </p>
