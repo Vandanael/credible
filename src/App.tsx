@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react"
 import rawQuotes from "@/data/quotes.json"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { shuffle } from "@/lib/utils"
 
 type RawQuote = {
   Quote: string
@@ -24,11 +25,11 @@ const TOTAL_QUESTIONS = 5
 function Footer() {
   return (
     <footer className="pb-6 text-center text-xs text-muted-foreground space-x-2 relative z-10">
-      <a href="#" className="hover:text-foreground transition-colors">
+      <a href="https://github.com/Vandanael/credible" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">
         Privacy
       </a>
       <span>·</span>
-      <a href="#" className="hover:text-foreground transition-colors">
+      <a href="https://github.com/Vandanael/credible" target="_blank" rel="noreferrer" className="hover:text-foreground transition-colors">
         About
       </a>
       <span>·</span>
@@ -54,15 +55,6 @@ function StartBackground() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.35),transparent_65%)]" />
     </div>
   )
-}
-
-function shuffle<T>(arr: T[]) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
 }
 
 function buildQuestions(all: RawQuote[], n: number): Question[] {
@@ -99,16 +91,26 @@ function buildQuestions(all: RawQuote[], n: number): Question[] {
 
 function App() {
   const quotes = rawQuotes as unknown as RawQuote[]
+
+  if (quotes.length === 0) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p>Error: No quotes loaded. Please check the data file.</p>
+      </div>
+    )
+  }
+
   const [started, setStarted] = useState(false)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<"credible" | "fake" | null>(null)
   const [score, setScore] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [gameId, setGameId] = useState(0)
 
   // Build questions once per app load
   const questions = useMemo(
     () => buildQuestions(quotes, TOTAL_QUESTIONS),
-    [quotes]
+    [quotes, gameId]
   )
 
   const q = questions[index]
@@ -119,9 +121,10 @@ function App() {
   useEffect(() => {
     if (choice === null) return
 
-    if (isCorrect) setScore((s) => s + 1)
-
     const timer = setTimeout(() => {
+      const correct = (choice === "credible") === q.isCredible
+      if (correct) setScore((s) => s + 1)
+
       if (index + 1 >= questions.length) {
         setFinished(true)
       } else {
@@ -131,7 +134,7 @@ function App() {
     }, FEEDBACK_DELAY)
 
     return () => clearTimeout(timer)
-  }, [choice, isCorrect, index, questions.length])
+  }, [choice, index, questions.length, q.isCredible])
 
   /* ───────── START ───────── */
   if (!started) {
@@ -173,7 +176,14 @@ function App() {
             <p className="text-3xl font-semibold">
               {score} / {questions.length}
             </p>
-            <Button onClick={() => window.location.reload()}>Play again</Button>
+            <Button onClick={() => {
+              setStarted(false)
+              setIndex(0)
+              setChoice(null)
+              setScore(0)
+              setFinished(false)
+              setGameId(g => g + 1)
+            }}>Play again</Button>
           </div>
         </div>
 
